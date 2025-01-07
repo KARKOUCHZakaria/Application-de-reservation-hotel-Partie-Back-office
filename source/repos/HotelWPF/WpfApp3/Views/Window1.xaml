@@ -1,0 +1,92 @@
+﻿<Window x:Class="HotelApi.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HotelApi"
+        mc:Ignorable="d"
+        Title="Gestion d'hotel" Height="541" Width="1170">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0*"/>
+            <RowDefinition Height="55*"/>
+            <RowDefinition Height="6*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <!-- Layout: Sidebar and Main Content -->
+        <Grid.ColumnDefinitions>
+            <!-- Sidebar (fixed width) -->
+            <ColumnDefinition Width="209"/>
+            <!-- Main Content -->
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <StackPanel Background="#2C3E50" Grid.Column="0" Grid.RowSpan="4">
+            <!-- Logo or Header -->
+            <TextBlock Text="Dashboard" 
+                       Foreground="White" 
+                       FontSize="18" 
+                       FontWeight="Bold" 
+                       Margin="10" 
+                       HorizontalAlignment="Center"/>
+
+            <!-- Navigation Buttons -->
+            <Button Content="Home" 
+                    Tag="HomeView.xaml" 
+                    Click="NavigateButton_Click" 
+                    Margin="10" 
+                    Height="40" 
+                    Background="#34495E" 
+                    Foreground="White" 
+                    BorderBrush="Transparent"/>
+
+            <Button Content="Clients" 
+                    Tag="ClientsView.xaml" 
+                    Click="NavigateButton_Click" 
+                    Margin="10" 
+                    Height="40" 
+                    Background="#34495E" 
+                    Foreground="White" 
+                    BorderBrush="Transparent"/>
+
+            <Button Content="Chambres" 
+                    Tag="ChambresPage.xaml" 
+                    Click="NavigateButton_Click" 
+                    Margin="10" 
+                    Height="40" 
+                    Background="#34495E" 
+                    Foreground="White" 
+                    BorderBrush="Transparent"/>
+            <Button Content="Type de chambre" 
+                    Tag="TypeChambrePage.xaml" 
+                    Click="NavigateButton_Click" 
+                    Margin="10" 
+                    Height="40" 
+                    Background="#34495E" 
+                    Foreground="White" 
+                    BorderBrush="Transparent"/>
+            <Button Content="Réservation" 
+                    Tag="reservationPage.xaml" 
+                    Click="NavigateButton_Click" 
+                    Margin="10" 
+                    Height="40" 
+                    Background="#34495E" 
+                    Foreground="White" 
+                    BorderBrush="Transparent"/>
+            <Button Content="Employees" 
+                    Tag="EmployesView.xaml" 
+                    Click="NavigateButton_Click" 
+                    Margin="10" 
+                    Height="40" 
+                    Background="#34495E" 
+                    Foreground="White" 
+                    BorderBrush="Transparent"/>
+
+
+        </StackPanel>
+
+        <!-- Main Content Area -->
+        <Frame Name="MainContentFrame" Grid.Column="1" NavigationUIVisibility="Hidden" Grid.RowSpan="4"/>
+    </Grid>
+</Window>

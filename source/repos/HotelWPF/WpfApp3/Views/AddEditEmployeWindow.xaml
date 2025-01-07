@@ -1,0 +1,78 @@
+﻿<Window x:Class="WpfApp3.Views.AddEditEmployeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Détails de l'employé" Height="450" Width="500"
+        WindowStartupLocation="CenterScreen" Background="#FFFFFF">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Champs pour les détails de l'employé -->
+        <TextBlock Text="Matricule :" Grid.Row="0" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="0,5" 
+                   Foreground="#333333" FontWeight="Bold"/>
+        <TextBox Text="{Binding Matricule}" Grid.Row="0" Grid.Column="1" 
+                 Margin="5" Height="30" Background="#F9F9F9" BorderBrush="#DADADA"/>
+
+        <TextBlock Text="Nom :" Grid.Row="1" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="0,5" 
+                   Foreground="#333333" FontWeight="Bold"/>
+        <TextBox Text="{Binding Nom}" Grid.Row="1" Grid.Column="1" 
+                 Margin="5" Height="30" Background="#F9F9F9" BorderBrush="#DADADA"/>
+
+        <TextBlock Text="Prénom :" Grid.Row="2" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="0,5" 
+                   Foreground="#333333" FontWeight="Bold"/>
+        <TextBox Text="{Binding Prenom}" Grid.Row="2" Grid.Column="1" 
+                 Margin="5" Height="30" Background="#F9F9F9" BorderBrush="#DADADA"/>
+
+        <TextBlock Text="Téléphone :" Grid.Row="3" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="0,5" 
+                   Foreground="#333333" FontWeight="Bold"/>
+        <TextBox Text="{Binding Tel}" Grid.Row="3" Grid.Column="1" 
+                 Margin="5" Height="30" Background="#F9F9F9" BorderBrush="#DADADA"/>
+
+        <TextBlock Text="Email :" Grid.Row="4" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="0,5" 
+                   Foreground="#333333" FontWeight="Bold"/>
+        <TextBox Text="{Binding Mail}" Grid.Row="4" Grid.Column="1" 
+                 Margin="5" Height="30" Background="#F9F9F9" BorderBrush="#DADADA"/>
+
+        <TextBlock Text="Salaire :" Grid.Row="5" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="0,5" 
+                   Foreground="#333333" FontWeight="Bold"/>
+        <TextBox Text="{Binding Salaire}" Grid.Row="5" Grid.Column="1" 
+                 Margin="5" Height="30" Background="#F9F9F9" BorderBrush="#DADADA"/>
+
+        <!-- Date d'embauche déplacée à la ligne 6 -->
+        <TextBlock Text="Date d'embauche :" Grid.Row="6" Grid.Column="0" 
+                   VerticalAlignment="Center" Margin="0,5" 
+                   Foreground="#333333" FontWeight="Bold"/>
+        <DatePicker SelectedDate="{Binding DateAmbauche}" Grid.Row="6" Grid.Column="1" 
+                    Margin="5" Height="30" Background="#F9F9F9" BorderBrush="#DADADA"/>
+
+        <!-- Boutons déplacés à la ligne 7 -->
+        <StackPanel Grid.Row="7" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Margin="0,10,5,10" Grid.Column="1">
+            <Button Content="Enregistrer" Width="120" Height="35" 
+                    Margin="0,0,15,0" 
+                    Background="#007BFF" Foreground="White" 
+                    FontWeight="Bold" BorderBrush="#0056B3" Click="SaveButton_Click"/>
+            <Button Content="Annuler" Width="120" Height="35" 
+                    Background="#FF4D4F" Foreground="White" 
+                    FontWeight="Bold" BorderBrush="#D4353A" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

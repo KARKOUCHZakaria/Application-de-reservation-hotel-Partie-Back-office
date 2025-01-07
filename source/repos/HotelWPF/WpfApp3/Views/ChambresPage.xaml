@@ -1,0 +1,229 @@
+﻿<Page x:Class="HotelApi.pages.ChambresPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ChambresPage">
+
+    <Page.Resources>
+        <!-- Style for Buttons with CornerRadius -->
+        <Style TargetType="Button" x:Key="RoundedButtonStyle">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#F7F7F7">
+        <!-- Header -->
+        <TextBlock Text="Gestion des chambres" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Foreground="#333" 
+                   Margin="8,34,12,-14" />
+
+        <!-- DataGrid -->
+
+        <DataGrid x:Name="gridList" 
+                  EnableRowVirtualization="True" 
+                  EnableColumnVirtualization="True"
+                  AutoGenerateColumns="False" 
+                  Margin="10,180,30,10" 
+                  BorderBrush="Transparent"
+                  RowBackground="#F7F7F7"
+                  AlternatingRowBackground="#EAEAEA"
+                  HorizontalGridLinesBrush="#DDD"
+                  VerticalGridLinesBrush="#DDD"
+                  CanUserAddRows="False">
+            <DataGrid.Background>
+                <ImageBrush/>
+            </DataGrid.Background>
+            <DataGrid.Columns>
+                <!-- Text Columns -->
+                <DataGridTextColumn Header="Room Number" Binding="{Binding numChambre}" />
+                <DataGridTextColumn Header="Room Name" Binding="{Binding nomChambre}" />
+                <DataGridTextColumn Header="Room Description" Binding="{Binding description}" />
+                <DataGridTemplateColumn Header="Image 1">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding ImageSource1}" Width="100" Height="100" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Image 2">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding ImageSource2}" Width="100" Height="100" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Image 3">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding ImageSource3}" Width="100" Height="100" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Room capacite" Binding="{Binding Capacité}" />
+                <DataGridTextColumn Header="Room typeId" Binding="{Binding type}" />
+                <DataGridTextColumn Header="Room statuts" Binding="{Binding statut}" />
+                <DataGridTemplateColumn Header="Actions">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <!-- Update Button -->
+                                <Button ToolTip="Update" Background="Transparent" BorderBrush="Transparent" Padding="5" Click="UpdatePopup_Click" >
+                                    <Image Source="C:\Users\zakaria\source\repos\HotelApi\HotelApi\Icons\icons8-update-48.png" Width="20" Height="20" />
+                                </Button>
+                                <!-- Delete Button -->
+                                <Button ToolTip="Delete" Background="Transparent" BorderBrush="Transparent" Padding="5" Click="DeletePopup_Click">
+                                    <Image Source="C:\Users\zakaria\source\repos\HotelApi\HotelApi\Icons\icons8-delete-48.png" Width="20" Height="20" />
+                                </Button>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Popup Form -->
+        <Grid x:Name="PopupOverlay" Background="#80000000" Visibility="Collapsed">
+            <Popup x:Name="PopupForm" Placement="Right" StaysOpen="false" IsOpen="false"  PlacementTarget="{Binding ElementName=MainWindow}">
+            <Border Background="White" 
+                    BorderBrush="#CCC" 
+                    BorderThickness="1" 
+                    Padding="20" 
+                    Width="500" 
+                    Height="600" 
+                    CornerRadius="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Modifier Chambre" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   Foreground="#333" 
+                                   Margin="0,0,0,10" />
+
+                        <!-- Form Fields -->
+                        <!-- Form Fields -->
+                        <TextBlock Text="Room number:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="RoomnumberTextBox" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Room Name:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="RoomNameTextBox" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Description:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="DescriptionTextBox" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Capacity:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="CapacityTextBox" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Room Type:" FontWeight="SemiBold" Foreground="#555" />
+                        <ComboBox x:Name="TypeComboBox" Width="300" Margin="0,5,0,10" Background="#F7F7F7" 
+                       BorderBrush="#DDD" BorderThickness="1" Padding="5" 
+                       ItemsSource="{Binding RoomTypes}" DisplayMemberPath="TypeName" 
+                       SelectedValuePath="TypeId" SelectedValue="{Binding SelectedRoomTypeId}" />
+
+                        <TextBlock Text="Status:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="StatusTextBox" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <!-- Image Uploads -->
+                        <TextBlock Text="Image 1:" FontWeight="SemiBold" Foreground="#555" />
+                        <Button Content="Choose Image" Width="300" Margin="0,5,0,10" Click="SelectImage1_Click" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" />
+                        <Image x:Name="ImagePreview1" Width="100" Height="100" Margin="0,5,0,10"/>
+
+                        <TextBlock Text="Image 2:" FontWeight="SemiBold" Foreground="#555" />
+                        <Button Content="Choose Image" Width="300" Margin="0,5,0,10" Click="SelectImage2_Click" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" />
+                        <Image x:Name="ImagePreview2" Width="100" Height="100" Margin="0,5,0,10"/>
+
+                        <TextBlock Text="Image 3:" FontWeight="SemiBold" Foreground="#555" />
+                        <Button Content="Choose Image" Width="300" Margin="0,5,0,10" Click="SelectImage3_Click" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" />
+                        <Image x:Name="ImagePreview3" Width="100" Height="100" Margin="0,5,0,10"/>
+
+                        <!-- Buttons -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                            <Button Content="Modifier" Width="120" Margin="5" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" Click="UpdateButton_Click" />
+                            <Button Content="Cancel" Width="120" Margin="5" Background="#F44336" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" Click="CancelPopup_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Popup>
+        </Grid>
+        <Popup x:Name="PopupForm1" Placement="Center" StaysOpen="false" IsOpen="False">
+            <Border Background="White" 
+                    BorderBrush="#CCC" 
+                    BorderThickness="1" 
+                    Padding="20" 
+                    Width="500" 
+                    Height="600" 
+                    CornerRadius="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Ajouter Chambre" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   Foreground="#333" 
+                                   Margin="0,0,0,10" />
+                        <!-- Form Fields -->
+                        <TextBlock Text="Room number:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="RoomnumberTextBox1" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+                        <!-- Form Fields -->
+                        <TextBlock Text="Room Name:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="RoomNameTextBox1" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Description:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="DescriptionTextBox1" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Capacity:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="CapacityTextBox1" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+
+                        <TextBlock Text="Room Type:" FontWeight="SemiBold" Foreground="#555" />
+                        <ComboBox x:Name="TypeComboBox1" Width="300" Margin="0,5,0,10" Background="#F7F7F7" 
+                        BorderBrush="#DDD" BorderThickness="1" Padding="5" 
+                        ItemsSource="{Binding RoomTypes}" DisplayMemberPath="TypeName" 
+                        SelectedValuePath="TypeId" SelectedValue="{Binding SelectedRoomTypeId}" />
+                    
+
+                        <!-- Image Uploads -->
+                        <TextBlock Text="Image 1:" FontWeight="SemiBold" Foreground="#555" />
+                        <Button Content="Choose Image" Width="300" Margin="0,5,0,10" Click="SelectImage11_Click" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" />
+                        <Image x:Name="ImagePreview11" Width="100" Height="100" Margin="0,5,0,10"/>
+
+                        <TextBlock Text="Image 2:" FontWeight="SemiBold" Foreground="#555" />
+                        <Button Content="Choose Image" Width="300" Margin="0,5,0,10" Click="SelectImage21_Click" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" />
+                        <Image x:Name="ImagePreview21" Width="100" Height="100" Margin="0,5,0,10"/>
+
+                        <TextBlock Text="Image 3:" FontWeight="SemiBold" Foreground="#555" />
+                        <Button Content="Choose Image" Width="300" Margin="0,5,0,10" Click="SelectImage31_Click" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" />
+                        <Image x:Name="ImagePreview31" Width="100" Height="100" Margin="0,5,0,10"/>
+
+                        <!-- Buttons -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                            <Button Content="Ajouter" Width="120" Margin="5" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" Click="ajouterButton_Click" />
+                            <Button Content="Cancel" Width="120" Margin="5" Background="#F44336" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" Click="CancelPopup_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Popup>
+        <Button x:Name="AjouterChambre" Content="Ajouter nouvelle chambre" HorizontalAlignment="Left" Margin="504,88,0,0" VerticalAlignment="Top" Width="196" Click="AjouterChambre_Click" />
+        <Label Content="Filtre par :" HorizontalAlignment="Left" Margin="10,82,0,0" VerticalAlignment="Top" Width="80"/>
+        <ComboBox x:Name="comboBoxSortAndFilter" SelectionChanged="comboBoxFiltre_SelectionChanged" HorizontalAlignment="Left" Margin="90,86,0,0" VerticalAlignment="Top" Width="259"/>
+        <TextBox x:Name="searchetxt" HorizontalAlignment="Left" Margin="127,134,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="350" Height="22" TextChanged="SearchTextBox_TextChanged"/>
+        <Label Content="chercher par type :" HorizontalAlignment="Left" Margin="10,130,0,0" VerticalAlignment="Top" Width="112"/>
+    </Grid>
+</Page>

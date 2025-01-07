@@ -1,0 +1,169 @@
+﻿<Page x:Class="HotelApi.pages.TypeChambrePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:HotelApi.pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="TypeChambrePage">
+
+    <Page.Resources>
+        <!-- Style for Buttons with CornerRadius -->
+        <Style TargetType="Button" x:Key="RoundedButtonStyle">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                               BorderBrush="{TemplateBinding BorderBrush}"
+                               BorderThickness="{TemplateBinding BorderThickness}"
+                               CornerRadius="5"
+                               Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#F7F7F7" Margin="0,0,-164,-36">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="267*"/>
+            <ColumnDefinition Width="533*"/>
+        </Grid.ColumnDefinitions>
+        <!-- Header -->
+        <TextBlock Text=" Gestion Type de chambre " 
+                  FontSize="24" 
+                  FontWeight="Bold" 
+                  Foreground="#333" 
+                  Margin="8,34,12,25" Grid.ColumnSpan="2" />
+
+        <!-- DataGrid -->
+        <DataGrid x:Name="TypegridList" 
+                 AutoGenerateColumns="False" 
+                 Margin="251,180,277,10" 
+                 BorderBrush="Transparent"
+                 RowBackground="#F7F7F7"
+                 AlternatingRowBackground="#EAEAEA"
+                 HorizontalGridLinesBrush="#DDD"
+                 VerticalGridLinesBrush="#DDD"
+                 CanUserAddRows="False" Grid.ColumnSpan="2">
+            <DataGrid.Background>
+                <ImageBrush/>
+            </DataGrid.Background>
+            <DataGrid.Columns>
+                <!-- Text Columns -->
+                <DataGridTextColumn Header="id" Binding="{Binding id}" Visibility="Hidden" />
+
+                <DataGridTextColumn Header="Nom de type" Binding="{Binding nomType}" />
+                <DataGridTextColumn Header="Type Description" Binding="{Binding description}" />
+
+
+                <DataGridTextColumn Header="Type Tarif" Binding="{Binding tarif}" />
+                <DataGridTemplateColumn Header="Actions">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <!-- Update Button -->
+                                <Button ToolTip="Update" Background="Transparent" BorderBrush="Transparent" Padding="5" Click="UpdatePopup_Click" >
+                                    <Image Source="C:\Users\zakaria\source\repos\HotelApi\HotelApi\Icons\icons8-update-48.png" Width="20" Height="20" />
+                                </Button>
+                                <!-- Delete Button -->
+                                <Button ToolTip="Delete" Background="Transparent" BorderBrush="Transparent" Padding="5" Click="DeletePopup_Click">
+                                    <Image Source="C:\Users\zakaria\source\repos\HotelApi\HotelApi\Icons\icons8-delete-48.png" Width="20" Height="20" />
+                                </Button>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Popup Form -->
+        <Popup x:Name="PopupForm" Placement="Center" StaysOpen="True" IsOpen="False" Grid.ColumnSpan="2">
+            <Border Background="White" 
+                   BorderBrush="#CCC" 
+                   BorderThickness="1" 
+                   Padding="20" 
+                   Width="500" 
+                   Height="300" 
+                   CornerRadius="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="modifier type chambre" 
+                                  FontSize="20" 
+                                  FontWeight="Bold" 
+                                  Foreground="#333" 
+                                  Margin="0,0,0,10" />
+
+                        <!-- Form Fields -->
+                        <TextBlock Text="nom de type:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="TypeNameTextBox" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Description:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="DescriptionTextBox" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Tarif:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="TarifTextBox" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+
+                        <!-- Image Uploads -->
+
+
+                        <!-- Buttons -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                            <Button Content="Update" Width="120" Margin="5" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" Click="UpdateButton_Click" />
+                            <Button Content="Cancel" Width="120" Margin="5" Background="#F44336" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" Click="CancelPopup_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Popup>
+        <Popup x:Name="PopupForm1" Placement="Center" StaysOpen="True" IsOpen="False" Grid.ColumnSpan="2">
+            <Border Background="White" 
+                   BorderBrush="#CCC" 
+                   BorderThickness="1" 
+                   Padding="20" 
+                   Width="500" 
+                   Height="300" 
+                   CornerRadius="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Ajouter type chambre" 
+                                  FontSize="20" 
+                                  FontWeight="Bold" 
+                                  Foreground="#333" 
+                                  Margin="0,0,0,10" />
+
+                        <!-- Form Fields -->
+                        <TextBlock Text="nom de type:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="TypeNameTextBox1" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Description:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="DescriptionTextBox1" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+                        <TextBlock Text="Tarif:" FontWeight="SemiBold" Foreground="#555" />
+                        <TextBox x:Name="TarifTextBox1" Width="300" Margin="0,5,0,10" Background="#F7F7F7" BorderBrush="#DDD" BorderThickness="1" Padding="5" />
+
+
+                        <!-- Image Uploads -->
+
+
+                        <!-- Buttons -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                            <Button Content="ajouter" Width="120" Margin="5" Background="#4CAF50" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" Click="AjouterButton_Click" />
+                            <Button Content="Cancel" Width="120" Margin="5" Background="#F44336" Foreground="White" BorderBrush="Transparent" Style="{StaticResource RoundedButtonStyle}" Click="CancelPopup_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Popup>
+        <Button x:Name="AjouterType" Content="Ajouter nouvel type de chambre" HorizontalAlignment="Left" Margin="267,81,0,0" VerticalAlignment="Top" Width="196" Click="AjouterChambre_Click" Grid.Column="1" />
+        <Label Content="Filtre par :" HorizontalAlignment="Left" Margin="10,82,0,0" VerticalAlignment="Top" Width="80"/>
+        <TextBox x:Name="searchtxt" HorizontalAlignment="Left" Margin="223,143,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="350" Height="22" Grid.ColumnSpan="2" TextChanged="SearchTextBox_TextChanged"/>
+        <Label Content="chercher pa nom de r type :" HorizontalAlignment="Left" Margin="35,143,0,0" VerticalAlignment="Top" Width="163" Height="32"/>
+        <RadioButton x:Name="TarifCroissantbtn" Content="tarif croissnt" HorizontalAlignment="Left" Margin="95,86,0,0" VerticalAlignment="Top" Checked="TarifCroissantbtn_Checked" />
+        <RadioButton x:Name="tarifDecroissantbtn" Content="tarif decroissant" HorizontalAlignment="Left" Margin="95,110,0,0" VerticalAlignment="Top" Checked="tarifDecroissantbtn_Checked"/>
+    </Grid>
+</Page>

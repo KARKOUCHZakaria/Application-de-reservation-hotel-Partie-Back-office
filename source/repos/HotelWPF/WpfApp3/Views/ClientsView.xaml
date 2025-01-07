@@ -1,0 +1,59 @@
+﻿<UserControl x:Class="WpfApp3.Views.ClientsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="400" Width="1000">
+    <Grid Margin="10" Background="#FFFFFF">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Commandes de suppression et d'exportation et affichage -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20" Grid.Row="1">
+
+            <Button Content="Supprimer" Command="{Binding DeleteCommand}" Width="100" Height="35"
+                    Background="#FF4D4F" Foreground="White" 
+                    FontWeight="Bold" BorderBrush="#D4353A"
+                    Margin="0,0,15,0"/>
+            <Button Content="Exporter vers Excel" Command="{Binding ExportToExcelCommand}" Width="150" Height="35"
+                    Background="#28A745" Foreground="White" 
+                    FontWeight="Bold" BorderBrush="#1E7E34"
+                    Margin="0,0,15,0"/>
+            <Button Content="Exporter vers CSV" Command="{Binding ExportToCsvCommand}" Width="140" Height="35"
+                    Background="#17A2B8" Foreground="White" 
+                    FontWeight="Bold" BorderBrush="#117A8B"   Margin="0,0,15,0"/>
+
+            <!-- Ajouter des boutons pour importer -->
+            <Button Content="Importer depuis Excel" Command="{Binding ImportFromExcelCommand}" Width="180" Height="35"
+                    Background="#007BFF" Foreground="White" 
+                    FontWeight="Bold" BorderBrush="#0056b3"
+                    Margin="0,0,15,0"/>
+            <Button Content="Importer depuis CSV" Command="{Binding ImportFromCsvCommand}" Width="180" Height="35"
+                    Background="#FFC107" Foreground="White" 
+                    FontWeight="Bold" BorderBrush="#e0a800"
+                    Margin="0,0,15,0"/>
+        </StackPanel>
+
+        <!-- DataGrid pour afficher les clients -->
+        <DataGrid Grid.Row="2" 
+                  ItemsSource="{Binding Clients}"
+                  SelectedItem="{Binding SelectedCustomer}"
+                  AutoGenerateColumns="False"
+                  RowHeight="35"
+                  Margin="0,20,0,0"
+                  Background="#FFFFFF"
+                  BorderBrush="#DADADA"
+                  Foreground="#333333"
+                  HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="150"/>
+                <DataGridTextColumn Header="Prenom" Binding="{Binding Prenom}" Width="150"/>
+                <DataGridTextColumn Header="Tel" Binding="{Binding Tel}" Width="150"/>
+                <DataGridTextColumn Header="Mail" Binding="{Binding Mail}" Width="200"/>
+                <DataGridTextColumn Header="Mdps" Binding="{Binding Mdps}" Width="150"/>
+                <DataGridTextColumn Header="VerifiedEmail" Binding="{Binding VerifiedEmail}" Width="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

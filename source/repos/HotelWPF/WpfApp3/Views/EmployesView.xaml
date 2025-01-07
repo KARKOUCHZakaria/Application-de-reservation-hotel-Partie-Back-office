@@ -1,0 +1,68 @@
+﻿<UserControl x:Class="WpfApp3.Views.EmployesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="600" Width="1100">
+    <Grid Margin="10,10,10,10" Background="#FFFFFF">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barre de recherche -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Width="500" Margin="323,4,0,16">
+            <TextBox Name="SearchByMatriculeBox" Width="300" Height="40" Margin="0,0,10,0"
+                     Text="{Binding SearchByMatricule, UpdateSourceTrigger=PropertyChanged}"
+                     Background="#FFFFFF" Foreground="#495057" BorderBrush="#CED4DA" BorderThickness="2" 
+                     Padding="5" FontSize="14"/>
+            <Button Content="Rechercher" Width="130" Height="40"
+                    Command="{Binding SearchCommand}"
+                    Background="#6C757D" Foreground="White" FontWeight="Bold" BorderBrush="#5A6268" FontSize="14"/>
+        </StackPanel>
+
+        <!-- Barre de tri par date d'embauche -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20" Grid.Row="1">
+            <TextBlock Text="Trie par Date d'embauche: " VerticalAlignment="Center" FontSize="16" FontFamily="Arial" FontWeight="Bold" Margin="0,0,10,0"/>
+            <RadioButton Content="Ascendant" GroupName="SortOrder" Margin="0,0,10,0"
+                         IsChecked="{Binding IsAscending, Mode=TwoWay}"
+                         Command="{Binding SortCommand}" CommandParameter="Ascendant" FontSize="14"/>
+            <RadioButton Content="Descendant" GroupName="SortOrder"
+                         IsChecked="{Binding IsDescending, Mode=TwoWay}"
+                         Command="{Binding SortCommand}" CommandParameter="Descendant" FontSize="14"/>
+        </StackPanel>
+
+        <!-- Barre de commandes -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,20" Grid.Row="2">
+            <Button Content="Afficher" Command="{Binding ResetCommand}" Width="130" Height="40"
+                    Margin="0,0,10,0" Background="#FFC107" Foreground="White" FontWeight="Bold" BorderBrush="#E0A800" FontSize="14"/>
+            <Button Content="Ajouter un employé" Command="{Binding AddCommand}" Width="180" Height="40"
+                    Margin="0,0,10,0" Background="#007BFF" Foreground="White" FontWeight="Bold" BorderBrush="#0056B3" FontSize="14"/>
+            <Button Content="Modifier" Command="{Binding EditCommand}" Width="120" Height="40"
+                    Margin="0,0,10,0" Background="#28A745" Foreground="White" FontWeight="Bold" BorderBrush="#218838" FontSize="14"/>
+            <Button Content="Supprimer" Command="{Binding DeleteCommand}" Width="120" Height="40"
+                    Margin="0,0,10,0" Background="#DC3545" Foreground="White" FontWeight="Bold" BorderBrush="#C82333" FontSize="14"/>
+            <Button Content="Exporter vers Excel" Command="{Binding ExportToExcelCommand}" Width="170" Height="40"
+                    Margin="0,0,10,0" Background="#17A2B8" Foreground="White" FontWeight="Bold" BorderBrush="#117A8B" FontSize="14"/>
+            <Button Content="Exporter vers CSV" Command="{Binding ExportToCsvCommand}" Width="160" Height="40"
+                    Background="#6F42C1" Foreground="White" FontWeight="Bold" BorderBrush="#5A2D99" FontSize="14"/>
+        </StackPanel>
+
+        <!-- Tableau des employés -->
+        <DataGrid Grid.Row="3" ItemsSource="{Binding Employees}" SelectedItem="{Binding SelectedEmployee}"
+                  AutoGenerateColumns="False" RowHeight="40" Margin="10,10,0,10" Background="#FFFFFF"
+                  BorderBrush="#CED4DA" Foreground="#495057" HeadersVisibility="Column"
+                  FontSize="14" HorizontalGridLinesBrush="#E9ECEF" VerticalGridLinesBrush="#E9ECEF"
+                  SelectionChanged="DataGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Matricule" Binding="{Binding Matricule}" Width="150"/>
+                <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="150"/>
+                <DataGridTextColumn Header="Prénom" Binding="{Binding Prenom}" Width="150"/>
+                <DataGridTextColumn Header="Téléphone" Binding="{Binding Tel}" Width="150"/>
+                <DataGridTextColumn Header="E-mail" Binding="{Binding Mail}" Width="200"/>
+                <DataGridTextColumn Header="Salaire (en MAD )" Binding="{Binding Salaire}" Width="150"/>
+                <DataGridTextColumn Header="Date d'embauche" Binding="{Binding DateAmbauche, StringFormat=d}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,9 @@
+[submodule "Desktop/Evaluation/evaluation_EX1_gestion_stock"]
+	path = Desktop/Evaluation/evaluation_EX1_gestion_stock
+	url = https://github.com/KARKOUCHZakaria/evaluation_EX1_gestion_stock.git
+[submodule "Desktop/Evaluation/evaluation_EX2_gestion_Projets"]
+	path = Desktop/Evaluation/evaluation_EX2_gestion_Projets
+	url = https://github.com/KARKOUCHZakaria/evaluation_EX2_gestion_Projets.git
+[submodule "Desktop/Evaluation/evaluation_EX3_gestion_etat_civil"]
+	path = Desktop/Evaluation/evaluation_EX3_gestion_etat_civil
+	url = https://github.com/KARKOUCHZakaria/evaluation_EX3_gestion_etat_civil.git
